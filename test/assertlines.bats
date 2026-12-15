@@ -13,7 +13,11 @@ assert_result() {
 	run --separate-stderr "$assertlines" "$@" <"$input"
 	[ "$status" -eq "$expected_status" ]
 	[ "$output" = "$expected_output" ]
-	[ -z "$stderr" ]
+	if [ "$expected_status" -eq 1 ]; then
+		[ -n "$stderr" ]
+	else
+		[ -z "$stderr" ]
+	fi
 }
 
 assert_usage_error() {
@@ -58,7 +62,7 @@ assert_usage_error() {
 		' bash "$assertlines" "${comparison% *}" "${comparison#* }"
 		[ "$status" -eq 1 ]
 		[ "$output" = $'line\nline' ]
-		[ -z "$stderr" ]
+		[ -n "$stderr" ]
 	done
 }
 

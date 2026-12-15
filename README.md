@@ -3,6 +3,7 @@
 `assertlines` compares the number of lines on standard input with a given threshold.
 
 It requires a POSIX-compatible shell at `/bin/sh` and `awk` on your `PATH`.
+Comparison diagnostics use `/dev/stderr`.
 
 ```sh
 assertlines OP N
@@ -24,9 +25,10 @@ Every record written to standard output ends with a newline.
 ## Exit status
 
 - `0` if the comparison succeeds or if `--help` or `--version` is requested.
-- `1` if the comparison fails.
+- `1` if the comparison fails, with a human-readable diagnostic on standard error.
 - `2` for invalid arguments, with usage printed to standard error.
 
+The wording and format of the comparison diagnostic may change, so scripts should use the exit status.
 If standard input cannot be read, as when a directory is passed as input, the diagnostic and exit status depend on the `awk` implementation.
 
 ## Examples
@@ -47,6 +49,7 @@ $ echo "$?"
 $ printf '%s\n' apple banana cherry | assertlines le 2
 apple
 banana
+assertlines: expected le 2, read 3 lines
 $ echo "$?"
 1
 ```

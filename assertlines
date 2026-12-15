@@ -61,8 +61,13 @@ ge)
 esac
 
 # Large thresholds and line counts are subject to awk's numeric limits.
-exec awk -v n="$2" "
+exec awk -v op="$1" -v n="$2" "
     $abort { exit 1 }
     1
-    END { exit !($expr) }
+    END {
+        if ($expr)
+            exit 0
+        printf \"assertlines: expected %s %s, read %.0f lines\\n\", op, n, NR > \"/dev/stderr\"
+        exit 1
+    }
 "

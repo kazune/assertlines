@@ -2,6 +2,10 @@
 
 ## 0.2.0-dev
 
+### Added
+
+- Added a standard error diagnostic showing the expected condition and the number of lines read when a comparison fails.
+
 ## 0.1.1 - 2026-12-15
 
 ### Added
