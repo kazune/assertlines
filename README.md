@@ -48,3 +48,9 @@ banana
 $ echo "$?"
 1
 ```
+
+## Testing
+
+Run `make test` with Bats 1.5.0 or later and GNU Coreutils' `timeout` available on your `PATH`.
+The infinite-stream test uses `timeout` to fail if `assertlines` keeps reading instead of exiting.
+Run `make check` to also check shell syntax, lint, and formatting with ShellCheck and shfmt installed.
