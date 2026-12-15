@@ -13,6 +13,7 @@
 ### Documented
 
 - Documented the command's exit statuses in the README.
+- Documented how trailing newlines affect input line counts and output.
 
 ## 0.1.0 - 2026-12-15
 

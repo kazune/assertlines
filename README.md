@@ -15,6 +15,9 @@ For very large thresholds or line counts, the result depends on the numeric repr
 When invoked with exactly one argument, `--help` or `--version` prints the usage or version, respectively, to standard output without reading standard input.
 
 Standard input can be a pipe, a file, or another readable stream of lines.
+Empty input has zero lines, and a terminating newline does not create an extra line.
+If the input ends without a newline, whether the final unterminated record is counted depends on the `awk` implementation.
+Every record written to standard output ends with a newline.
 
 ## Exit status
 
