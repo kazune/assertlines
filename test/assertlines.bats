@@ -80,7 +80,16 @@ assert_usage_error() {
 }
 
 @test "--help prints usage on stdout and exits 0" {
-	local usage=$'Usage: assertlines {eq|ne|lt|le|gt|ge} N\n       assertlines {--help|--version}'
+	local usage
+	usage=$(
+		cat <<'EOF'
+Usage: assertlines OP N
+       assertlines --help
+       assertlines --version
+
+OP: eq, ne, lt, le, gt, ge
+EOF
+	)
 	assert_result 0 "$usage" --help
 }
 

@@ -1,8 +1,11 @@
 #!/bin/sh
 
 assertlines_usage() {
-	echo "Usage: assertlines {eq|ne|lt|le|gt|ge} N"
-	echo "       assertlines {--help|--version}"
+	echo "Usage: assertlines OP N"
+	echo "       assertlines --help"
+	echo "       assertlines --version"
+	echo
+	echo "OP: eq, ne, lt, le, gt, ge"
 }
 
 assertlines_usage_error() {
