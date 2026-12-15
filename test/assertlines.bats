@@ -56,9 +56,7 @@ assert_usage_error() {
 	for comparison in 'eq 2' 'lt 3' 'le 2'; do
 		# The producer can report a broken pipe after assertlines exits.
 		run --separate-stderr bash -c '
-			while printf "%s\n" line; do
-				sleep 0.1
-			done 2>/dev/null | timeout --kill-after=1 5 "$@"
+			yes line 2>/dev/null | timeout --kill-after=1 5 "$@"
 		' bash "$assertlines" "${comparison% *}" "${comparison#* }"
 		[ "$status" -eq 1 ]
 		[ "$output" = $'line\nline' ]
@@ -113,7 +111,7 @@ EOF
 }
 
 @test "--version prints the version on stdout and exits 0" {
-	assert_result 0 'assertlines 0.2.0' --version
+	assert_result 0 'assertlines 0.2.1-dev' --version
 }
 
 @test "help and version options require an exact match and exactly one argument" {
