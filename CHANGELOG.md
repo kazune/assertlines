@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1-dev
+
+### Changed
+
+- Set the development version to `0.1.1-dev`.
+
 ## 0.1.0 - 2026-12-15
 
 ### Added
