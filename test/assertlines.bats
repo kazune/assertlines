@@ -16,6 +16,13 @@ assert_result() {
 	[ -z "$stderr" ]
 }
 
+assert_usage_error() {
+	run --separate-stderr "$assertlines" "$@" <"$input"
+	[ "$status" -eq 2 ]
+	[ -z "$output" ]
+	[[ "$stderr" == Usage:* ]]
+}
+
 @test "eq accepts an exact count and rejects too few or too many lines" {
 	assert_result 0 "$three_lines" eq 3
 	assert_result 1 "$three_lines" eq 4
@@ -60,13 +67,6 @@ assert_result() {
 	assert_result 0 '' le 0
 	assert_result 1 '' gt 0
 	assert_result 0 '' ge 0
-}
-
-assert_usage_error() {
-	run --separate-stderr "$assertlines" "$@" <"$input"
-	[ "$status" -eq 2 ]
-	[ -z "$output" ]
-	[[ "$stderr" == Usage:* ]]
 }
 
 @test "invalid arguments report usage on stderr and exit 2" {
