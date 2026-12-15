@@ -16,3 +16,25 @@ assertlines --version
 
 標準入力は、パイプやファイルなどから行のストリームとして読み取ります。
 ディレクトリを標準入力に渡した場合など、入力を読み取れないときの診断と終了コードは、使用する `awk` の実装に依存します。
+
+## 使用例
+
+`eq 2` は、入力がちょうど 2 行なら、その 2 行を出力して終了コード `0` を返します。
+
+```console
+$ printf '%s\n' apple banana | assertlines eq 2
+apple
+banana
+$ echo "$?"
+0
+```
+
+`le 2` は、3 行目を読み込むと、その行を出力せずに終了コード `1` を返します。
+
+```console
+$ printf '%s\n' apple banana cherry | assertlines le 2
+apple
+banana
+$ echo "$?"
+1
+```
