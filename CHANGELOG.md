@@ -7,10 +7,6 @@
 - Added the MIT license.
 - Added a regression test for early exit on an infinite stream.
 
-### Changed
-
-- Set the development version to `0.1.1-dev`.
-
 ### Documented
 
 - Documented the command's exit statuses in the README.
