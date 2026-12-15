@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Added `assertlines` to compare the number of lines on standard input with a threshold using `eq`, `ne`, `lt`, `le`, `gt`, or `ge`.
+- Added standalone `--help` and `--version` options.
+- Added Bats tests and a `make check` target for shell syntax, ShellCheck, formatting, and tests.
+- Added an English README with examples of successful and unsuccessful comparisons.
+
+### Changed
+
+- Changed the usage text to use `OP` for the comparison operator and list the supported operators separately.
+
+### Documented
+
+- Documented that comparisons involving very large thresholds or line counts depend on the `awk` implementation.
+- Documented that diagnostics and exit status for unreadable standard input depend on the `awk` implementation.
