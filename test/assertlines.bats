@@ -78,3 +78,22 @@ assert_usage_error() {
 	assert_usage_error eq -1
 	assert_usage_error eq 1.5
 }
+
+@test "--help prints usage on stdout and exits 0" {
+	local usage=$'Usage: assertlines {eq|ne|lt|le|gt|ge} N\n       assertlines {--help|--version}'
+	assert_result 0 "$usage" --help
+}
+
+@test "--version prints the version on stdout and exits 0" {
+	assert_result 0 'assertlines 0.1.0-dev' --version
+}
+
+@test "help and version options require an exact match and exactly one argument" {
+	assert_usage_error --hel
+	assert_usage_error --versio
+	assert_usage_error --help=1
+	assert_usage_error --version=1
+	assert_usage_error --help 0
+	assert_usage_error --version 0
+	assert_usage_error --help --version
+}

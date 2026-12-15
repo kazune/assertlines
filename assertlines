@@ -1,14 +1,32 @@
 #!/bin/sh
 
 assertlines_usage() {
-	echo "Usage: assertlines {eq|ne|lt|le|gt|ge} N" >&2
+	echo "Usage: assertlines {eq|ne|lt|le|gt|ge} N"
+	echo "       assertlines {--help|--version}"
+}
+
+assertlines_usage_error() {
+	assertlines_usage >&2
 	exit 2
 }
 
-[ "$#" -eq 2 ] || assertlines_usage
+if [ "$#" -eq 1 ]; then
+	case "$1" in
+	--help)
+		assertlines_usage
+		exit 0
+		;;
+	--version)
+		echo "assertlines 0.1.0-dev"
+		exit 0
+		;;
+	esac
+fi
+
+[ "$#" -eq 2 ] || assertlines_usage_error
 
 case "$2" in
-'' | *[!0-9]*) assertlines_usage ;;
+'' | *[!0-9]*) assertlines_usage_error ;;
 esac
 
 case "$1" in
@@ -36,7 +54,7 @@ ge)
 	expr='NR >= n'
 	abort='0'
 	;;
-*) assertlines_usage ;;
+*) assertlines_usage_error ;;
 esac
 
 exec awk -v n="$2" "
