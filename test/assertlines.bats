@@ -47,6 +47,20 @@ assert_usage_error() {
 	assert_result 1 "$two_lines" le 2
 }
 
+@test "eq, lt, and le stop after rejecting an infinite stream" {
+	local comparison
+	for comparison in 'eq 2' 'lt 3' 'le 2'; do
+		run --separate-stderr bash -c '
+			while printf "%s\n" line; do
+				sleep 0.1
+			done | timeout --kill-after=1 5 "$@"
+		' bash "$assertlines" "${comparison% *}" "${comparison#* }"
+		[ "$status" -eq 1 ]
+		[ "$output" = $'line\nline' ]
+		[ -z "$stderr" ]
+	done
+}
+
 @test "gt requires strictly more lines than the threshold" {
 	assert_result 0 "$three_lines" gt 2
 	assert_result 1 "$three_lines" gt 3

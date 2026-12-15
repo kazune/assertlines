@@ -5,6 +5,7 @@
 ### Added
 
 - Added the MIT license.
+- Added a regression test for early exit on an infinite stream.
 
 ### Changed
 
