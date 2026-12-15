@@ -20,7 +20,7 @@ if [ "$#" -eq 1 ]; then
 		exit 0
 		;;
 	--version)
-		echo "assertlines 0.1.0-dev"
+		echo "assertlines 0.1.0"
 		exit 0
 		;;
 	esac
@@ -60,6 +60,7 @@ ge)
 *) assertlines_usage_error ;;
 esac
 
+# Large thresholds and line counts are subject to awk's numeric limits.
 exec awk -v n="$2" "
     $abort { exit 1 }
     1

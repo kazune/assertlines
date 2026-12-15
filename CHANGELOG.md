@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-15
 
 ### Added
 
 - Added `assertlines` to compare the number of lines on standard input with a threshold using `eq`, `ne`, `lt`, `le`, `gt`, or `ge`.
 - Added standalone `--help` and `--version` options.
 - Added Bats tests and a `make check` target for shell syntax, ShellCheck, formatting, and tests.
+- Added GitHub Actions CI to run `make check` on `ubuntu-latest`.
 - Added an English README with examples of successful and unsuccessful comparisons.
 
 ### Changed
