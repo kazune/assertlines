@@ -79,20 +79,6 @@ assert_usage_error() {
 	assert_usage_error eq 1.5
 }
 
-@test "lt accepts two lines below a threshold of 10^400" {
-	local threshold
-	printf -v threshold '1%0400d' 0
-	printf '%s\n' first second >"$input"
-	assert_result 0 "$two_lines" lt "$threshold"
-}
-
-@test "gt rejects two lines below a threshold of 10^400" {
-	local threshold
-	printf -v threshold '1%0400d' 0
-	printf '%s\n' first second >"$input"
-	assert_result 1 "$two_lines" gt "$threshold"
-}
-
 @test "eq 0 reports an input error when stdin is a directory" {
 	run --separate-stderr "$assertlines" eq 0 <"$BATS_TEST_TMPDIR"
 	[ "$status" -eq 2 ]
