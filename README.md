@@ -1,6 +1,6 @@
 # assertlines
 
-`assertlines` は標準入力の行数を指定した閾値と比較します。
+`assertlines` compares the number of lines on standard input with a given threshold.
 
 ```sh
 assertlines OP N
@@ -8,18 +8,18 @@ assertlines --help
 assertlines --version
 ```
 
-`OP` には `eq`、`ne`、`lt`、`le`、`gt`、`ge` のいずれかを指定します。
-`N` は非負の十進整数です。
-閾値や入力の行数が非常に大きい場合、行数判定の結果は使用する `awk` の数値表現と比較規則に依存します。
+`OP` must be one of `eq`, `ne`, `lt`, `le`, `gt`, or `ge`.
+`N` is a non-negative decimal integer.
+For very large thresholds or line counts, the result depends on the numeric representation and comparison rules of the `awk` implementation.
 
-引数が `--help` または `--version` のいずれか 1 個だけの場合、使用法またはバージョンを標準出力に表示し、標準入力を読まずに終了コード `0` を返します。
+When invoked with exactly one argument, `--help` or `--version` prints the usage or version, respectively, to standard output and exits with status `0` without reading standard input.
 
-標準入力は、パイプやファイルなどから行のストリームとして読み取ります。
-ディレクトリを標準入力に渡した場合など、入力を読み取れないときの診断と終了コードは、使用する `awk` の実装に依存します。
+Standard input can be a pipe, a file, or another readable stream of lines.
+If standard input cannot be read, as when a directory is passed as input, the diagnostic and exit status depend on the `awk` implementation.
 
-## 使用例
+## Examples
 
-`eq 2` は、入力がちょうど 2 行なら、その 2 行を出力して終了コード `0` を返します。
+With exactly two input lines, `eq 2` prints both lines and exits with status `0`.
 
 ```console
 $ printf '%s\n' apple banana | assertlines eq 2
@@ -29,7 +29,7 @@ $ echo "$?"
 0
 ```
 
-`le 2` は、3 行目を読み込むと、その行を出力せずに終了コード `1` を返します。
+`le 2` prints the first two lines and exits with status `1` as soon as it reads a third line.
 
 ```console
 $ printf '%s\n' apple banana cherry | assertlines le 2
