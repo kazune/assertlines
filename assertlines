@@ -20,7 +20,7 @@ if [ "$#" -eq 1 ]; then
 		exit 0
 		;;
 	--version)
-		echo "assertlines 0.2.0-dev"
+		echo "assertlines 0.2.0"
 		exit 0
 		;;
 	esac
