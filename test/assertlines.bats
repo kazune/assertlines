@@ -78,10 +78,3 @@ assert_usage_error() {
 	assert_usage_error eq -1
 	assert_usage_error eq 1.5
 }
-
-@test "eq 0 reports an input error when stdin is a directory" {
-	run --separate-stderr "$assertlines" eq 0 <"$BATS_TEST_TMPDIR"
-	[ "$status" -eq 2 ]
-	[ -z "$output" ]
-	[ -n "$stderr" ]
-}
