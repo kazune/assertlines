@@ -2,6 +2,10 @@
 
 ## 0.1.1-dev
 
+### Added
+
+- Added the MIT license.
+
 ### Changed
 
 - Set the development version to `0.1.1-dev`.
