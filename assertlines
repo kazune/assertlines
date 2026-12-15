@@ -1,24 +1,42 @@
 #!/bin/sh
 
 assertlines_usage() {
-    echo "Usage: assertlines {eq|ne|lt|le|gt|ge} N" >&2
-    exit 2
+	echo "Usage: assertlines {eq|ne|lt|le|gt|ge} N" >&2
+	exit 2
 }
 
 [ "$#" -eq 2 ] || assertlines_usage
 
 case "$2" in
-    ''|*[!0-9]*) assertlines_usage ;;
+'' | *[!0-9]*) assertlines_usage ;;
 esac
 
 case "$1" in
-    eq) expr='NR == n'; abort='NR > n'  ;;
-    ne) expr='NR != n'; abort='0'       ;;
-    lt) expr='NR <  n'; abort='NR >= n' ;;
-    le) expr='NR <= n'; abort='NR > n'  ;;
-    gt) expr='NR >  n'; abort='0'       ;;
-    ge) expr='NR >= n'; abort='0'       ;;
-    *)  assertlines_usage ;;
+eq)
+	expr='NR == n'
+	abort='NR > n'
+	;;
+ne)
+	expr='NR != n'
+	abort='0'
+	;;
+lt)
+	expr='NR <  n'
+	abort='NR >= n'
+	;;
+le)
+	expr='NR <= n'
+	abort='NR > n'
+	;;
+gt)
+	expr='NR >  n'
+	abort='0'
+	;;
+ge)
+	expr='NR >= n'
+	abort='0'
+	;;
+*) assertlines_usage ;;
 esac
 
 exec awk -v n="$2" "
