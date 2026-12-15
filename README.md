@@ -12,9 +12,16 @@ assertlines --version
 `N` is a non-negative decimal integer.
 For very large thresholds or line counts, the result depends on the numeric representation and comparison rules of the `awk` implementation.
 
-When invoked with exactly one argument, `--help` or `--version` prints the usage or version, respectively, to standard output and exits with status `0` without reading standard input.
+When invoked with exactly one argument, `--help` or `--version` prints the usage or version, respectively, to standard output without reading standard input.
 
 Standard input can be a pipe, a file, or another readable stream of lines.
+
+## Exit status
+
+- `0` if the comparison succeeds or if `--help` or `--version` is requested.
+- `1` if the comparison fails.
+- `2` for invalid arguments, with usage printed to standard error.
+
 If standard input cannot be read, as when a directory is passed as input, the diagnostic and exit status depend on the `awk` implementation.
 
 ## Examples
