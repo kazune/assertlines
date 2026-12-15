@@ -111,7 +111,7 @@ EOF
 }
 
 @test "--version prints the version on stdout and exits 0" {
-	assert_result 0 'assertlines 0.2.1-dev' --version
+	assert_result 0 'assertlines 0.2.1' --version
 }
 
 @test "help and version options require an exact match and exactly one argument" {

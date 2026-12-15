@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.1-dev
+## 0.2.1 - 2026-12-15
+
+### Fixed
+
+- Fixed a timeout in the infinite-stream test when using `mawk` by feeding input continuously.
 
 ## 0.2.0 - 2026-12-15
 
