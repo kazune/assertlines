@@ -2,6 +2,8 @@
 
 `assertlines` compares the number of lines on standard input with a given threshold.
 
+It requires a POSIX-compatible shell at `/bin/sh` and `awk` on your `PATH`.
+
 ```sh
 assertlines OP N
 assertlines --help
