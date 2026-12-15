@@ -50,10 +50,11 @@ assert_usage_error() {
 @test "eq, lt, and le stop after rejecting an infinite stream" {
 	local comparison
 	for comparison in 'eq 2' 'lt 3' 'le 2'; do
+		# The producer can report a broken pipe after assertlines exits.
 		run --separate-stderr bash -c '
 			while printf "%s\n" line; do
 				sleep 0.1
-			done | timeout --kill-after=1 5 "$@"
+			done 2>/dev/null | timeout --kill-after=1 5 "$@"
 		' bash "$assertlines" "${comparison% *}" "${comparison#* }"
 		[ "$status" -eq 1 ]
 		[ "$output" = $'line\nline' ]
