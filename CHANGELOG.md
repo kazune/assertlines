@@ -7,6 +7,11 @@
 - Require either `-f` to stop as soon as failure is determined or `-k` to read and output every line before reporting the comparison result.
 - Make `-f lt 0` report failure without reading input.
 
+### Migration
+
+- Replace `assertlines OP N` with `assertlines -f OP N` for early termination.
+- Use `assertlines -k OP N` if the downstream command needs every input line even when the comparison fails.
+
 ## 0.2.1 - 2026-12-15
 
 ### Fixed
