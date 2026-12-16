@@ -87,11 +87,9 @@ assert_usage_error() {
 }
 
 @test "-f lt 0 fails without waiting for input" {
-	mkfifo "$BATS_TEST_TMPDIR/idle"
-	run --separate-stderr bash -c '
-		exec 3<>"$1"
-		timeout --kill-after=1 5 "$2" -f lt 00 <&3
-	' bash "$BATS_TEST_TMPDIR/idle" "$assertlines"
+	local idle="$BATS_TEST_TMPDIR/idle"
+	mkfifo "$idle"
+	run --separate-stderr timeout --kill-after=1 5 "$assertlines" -f lt 00 <>"$idle"
 	[ "$status" -eq 1 ]
 	[ -z "$output" ]
 	[[ "$stderr" == *'read 0 lines' ]]
