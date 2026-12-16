@@ -6,7 +6,7 @@ It requires a POSIX-compatible shell at `/bin/sh` and `awk` on your `PATH`.
 Comparison diagnostics use `/dev/stderr`.
 
 ```sh
-assertlines OP N
+assertlines (-f | -k) OP N
 assertlines --help
 assertlines --version
 ```
@@ -14,6 +14,12 @@ assertlines --version
 `OP` must be one of `eq`, `ne`, `lt`, `le`, `gt`, or `ge`.
 `N` is a non-negative decimal integer.
 For very large thresholds or line counts, the result depends on the numeric representation and comparison rules of the `awk` implementation.
+
+With `-f`, `eq` and `le` stop when the count exceeds the threshold, and `lt` stops when the count reaches the threshold.
+The line that determines failure is omitted from standard output.
+With `-f lt 0`, the comparison fails before reading standard input.
+In all other cases, `-f` reads to the end of input before reporting the result.
+With `-k`, the command reads to the end of input and outputs every line in order, even if the comparison fails.
 
 When invoked with exactly one argument, `--help` or `--version` prints the usage or version, respectively, to standard output without reading standard input.
 
@@ -33,20 +39,20 @@ If standard input cannot be read, as when a directory is passed as input, the di
 
 ## Examples
 
-With exactly two input lines, `eq 2` prints both lines and exits with status `0`.
+With exactly two input lines, `-k eq 2` prints both lines and exits with status `0`.
 
 ```console
-$ printf '%s\n' apple banana | assertlines eq 2
+$ printf '%s\n' apple banana | assertlines -k eq 2
 apple
 banana
 $ echo "$?"
 0
 ```
 
-`le 2` prints the first two lines and exits with status `1` as soon as it reads a third line.
+`-f le 2` prints the first two lines and exits with status `1` as soon as it reads a third line.
 
 ```console
-$ printf '%s\n' apple banana cherry | assertlines le 2
+$ printf '%s\n' apple banana cherry | assertlines -f le 2
 apple
 banana
 assertlines: expected le 2, read 3 lines

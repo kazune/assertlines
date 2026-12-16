@@ -28,27 +28,27 @@ assert_usage_error() {
 }
 
 @test "eq accepts an exact count and rejects too few or too many lines" {
-	assert_result 0 "$three_lines" eq 3
-	assert_result 1 "$three_lines" eq 4
-	assert_result 1 "$two_lines" eq 2
+	assert_result 0 "$three_lines" -f eq 3
+	assert_result 1 "$three_lines" -f eq 4
+	assert_result 1 "$two_lines" -f eq 2
 }
 
 @test "ne rejects an exact count and accepts either side of the boundary" {
-	assert_result 1 "$three_lines" ne 3
-	assert_result 0 "$three_lines" ne 4
-	assert_result 0 "$three_lines" ne 2
+	assert_result 1 "$three_lines" -f ne 3
+	assert_result 0 "$three_lines" -f ne 4
+	assert_result 0 "$three_lines" -f ne 2
 }
 
 @test "lt stops before printing the line that reaches the threshold" {
-	assert_result 0 "$three_lines" lt 4
-	assert_result 1 "$two_lines" lt 3
-	assert_result 1 first lt 2
+	assert_result 0 "$three_lines" -f lt 4
+	assert_result 1 "$two_lines" -f lt 3
+	assert_result 1 first -f lt 2
 }
 
 @test "le stops before printing the line that exceeds the threshold" {
-	assert_result 0 "$three_lines" le 4
-	assert_result 0 "$three_lines" le 3
-	assert_result 1 "$two_lines" le 2
+	assert_result 0 "$three_lines" -f le 4
+	assert_result 0 "$three_lines" -f le 3
+	assert_result 1 "$two_lines" -f le 2
 }
 
 @test "eq, lt, and le stop after rejecting an infinite stream" {
@@ -57,7 +57,7 @@ assert_usage_error() {
 		# The producer can report a broken pipe after assertlines exits.
 		run --separate-stderr bash -c '
 			yes line 2>/dev/null | timeout --kill-after=1 5 "$@"
-		' bash "$assertlines" "${comparison% *}" "${comparison#* }"
+		' bash "$assertlines" -f "${comparison% *}" "${comparison#* }"
 		[ "$status" -eq 1 ]
 		[ "$output" = $'line\nline' ]
 		[ -n "$stderr" ]
@@ -65,46 +65,73 @@ assert_usage_error() {
 }
 
 @test "gt requires strictly more lines than the threshold" {
-	assert_result 0 "$three_lines" gt 2
-	assert_result 1 "$three_lines" gt 3
-	assert_result 1 "$three_lines" gt 4
+	assert_result 0 "$three_lines" -f gt 2
+	assert_result 1 "$three_lines" -f gt 3
+	assert_result 1 "$three_lines" -f gt 4
 }
 
 @test "ge accepts the threshold and higher line counts" {
-	assert_result 0 "$three_lines" ge 2
-	assert_result 0 "$three_lines" ge 3
-	assert_result 1 "$three_lines" ge 4
+	assert_result 0 "$three_lines" -f ge 2
+	assert_result 0 "$three_lines" -f ge 3
+	assert_result 1 "$three_lines" -f ge 4
 }
 
 @test "empty input has zero lines" {
 	: >"$input"
-	assert_result 0 '' eq 0
-	assert_result 1 '' ne 0
-	assert_result 1 '' lt 0
-	assert_result 0 '' le 0
-	assert_result 1 '' gt 0
-	assert_result 0 '' ge 0
+	assert_result 0 '' -f eq 0
+	assert_result 1 '' -f ne 0
+	assert_result 1 '' -f lt 0
+	assert_result 0 '' -f le 0
+	assert_result 1 '' -f gt 0
+	assert_result 0 '' -f ge 0
+}
+
+@test "-f lt 0 fails without waiting for input" {
+	mkfifo "$BATS_TEST_TMPDIR/idle"
+	run --separate-stderr bash -c '
+		exec 3<>"$1"
+		timeout --kill-after=1 5 "$2" -f lt 00 <&3
+	' bash "$BATS_TEST_TMPDIR/idle" "$assertlines"
+	[ "$status" -eq 1 ]
+	[ -z "$output" ]
+	[[ "$stderr" == *'read 0 lines' ]]
+}
+
+@test "-k prints all input whether the comparison succeeds or fails" {
+	assert_result 0 "$three_lines" -k eq 3
+	assert_result 1 "$three_lines" -k eq 2
+	assert_result 1 "$three_lines" -k lt 0
+	assert_result 1 "$three_lines" -k lt 3
+	assert_result 1 "$three_lines" -k le 2
+	assert_result 1 "$three_lines" -k ne 3
+	assert_result 1 "$three_lines" -k gt 3
+	assert_result 1 "$three_lines" -k ge 4
 }
 
 @test "invalid arguments report usage on stderr and exit 2" {
 	assert_usage_error
-	assert_usage_error eq
-	assert_usage_error eq 3 extra
-	assert_usage_error other 3
-	assert_usage_error eq ''
-	assert_usage_error eq -1
-	assert_usage_error eq 1.5
+	assert_usage_error eq 3
+	assert_usage_error -x eq 3
+	assert_usage_error -f -k eq 3
+	assert_usage_error -f eq
+	assert_usage_error -f eq 3 extra
+	assert_usage_error -k other 3
+	assert_usage_error -f eq ''
+	assert_usage_error -k eq -1
+	assert_usage_error -f eq 1.5
 }
 
 @test "--help prints usage on stdout and exits 0" {
 	local usage
 	usage=$(
 		cat <<'EOF'
-Usage: assertlines OP N
+Usage: assertlines (-f | -k) OP N
        assertlines --help
        assertlines --version
 
 OP: eq, ne, lt, le, gt, ge
+-f: fail-fast
+-k: keep-going
 EOF
 	)
 	assert_result 0 "$usage" --help

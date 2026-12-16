@@ -1,11 +1,13 @@
 #!/bin/sh
 
 assertlines_usage() {
-	echo "Usage: assertlines OP N"
+	echo "Usage: assertlines (-f | -k) OP N"
 	echo "       assertlines --help"
 	echo "       assertlines --version"
 	echo
 	echo "OP: eq, ne, lt, le, gt, ge"
+	echo "-f: fail-fast"
+	echo "-k: keep-going"
 }
 
 assertlines_usage_error() {
@@ -26,13 +28,14 @@ if [ "$#" -eq 1 ]; then
 	esac
 fi
 
-[ "$#" -eq 2 ] || assertlines_usage_error
+[ "$#" -eq 3 ] || assertlines_usage_error
 
-case "$2" in
+case "$3" in
 '' | *[!0-9]*) assertlines_usage_error ;;
 esac
+n=$3
 
-case "$1" in
+case "$2" in
 eq)
 	expr='NR == n'
 	abort='NR > n'
@@ -59,9 +62,20 @@ ge)
 	;;
 *) assertlines_usage_error ;;
 esac
+op=$2
+
+case "$1" in
+-f | -k) mode=$1 ;;
+*) assertlines_usage_error ;;
+esac
+
+if [ "$mode" = "-k" ]; then
+	abort='0'
+fi
 
 # Large thresholds and line counts are subject to awk's numeric limits.
-exec awk -v op="$1" -v n="$2" "
+exec awk -v op="$op" -v n="$n" "
+    BEGIN { if (op == \"lt\" && n == 0 && \"$mode\" == \"-f\") exit }
     $abort { exit 1 }
     1
     END {

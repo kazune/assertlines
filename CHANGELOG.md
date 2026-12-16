@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Require either `-f` to stop as soon as failure is determined or `-k` to read and output every line before reporting the comparison result.
+- Make `-f lt 0` report failure without reading input.
+
 ## 0.2.1 - 2026-12-15
 
 ### Fixed
